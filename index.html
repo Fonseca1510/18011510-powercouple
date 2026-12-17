@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para vos 💖</title>
+  <style>
+    /* Colores y fuente generales (cambialos a gusto) */
+    :root {
+      --rosa: #e11d68;
+      --rosa-claro: #fff1f5;
+      --texto: #3b1a28;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      color: var(--texto);
+      background: var(--rosa-claro);
+      line-height: 1.7;
+    }
+    h1, h2 { font-weight: normal; text-align: center; }
+    h2 { color: var(--rosa); font-size: 2rem; margin-bottom: 1.5rem; }
+    section { max-width: 900px; margin: 0 auto; padding: 3rem 1.2rem; }
+
+    /* ===== LOGIN ===== */
+    #login {
+      position: fixed; inset: 0; z-index: 100;
+      background: linear-gradient(135deg, #f43f5e, #be185d);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #login form {
+      background: #fff; padding: 2rem; border-radius: 16px;
+      text-align: center; width: min(320px, 90%);
+    }
+    #login h2 { margin-top: 0; }
+    #login input {
+      width: 100%; padding: .7rem; margin: .4rem 0;
+      border: 1px solid #ccc; border-radius: 8px; font-size: 1rem;
+    }
+    #login button {
+      width: 100%; padding: .8rem; margin-top: .6rem; border: 0;
+      border-radius: 8px; background: #e11d68; color: #fff;
+      font-size: 1rem; cursor: pointer;
+    }
+    #error { color: #c00; min-height: 1.2rem; margin: .4rem 0 0; }
+
+    /* ===== PORTADA ===== */
+    .portada {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      color: #fff;
+      /* Si querés una foto de fondo, reemplazá el degradé por: url('fotos/portada.jpg') center/cover */
+      background: linear-gradient(135deg, #f43f5e, #be185d);
+      padding: 1rem;
+    }
+    .portada h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); margin: 0; }
+    .portada p { font-size: 1.2rem; max-width: 500px; }
+
+    /* ===== CONTADOR ===== */
+    .contador { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .caja {
+      background: #fff; border-radius: 14px; padding: 1rem 1.5rem;
+      text-align: center; min-width: 110px;
+      box-shadow: 0 4px 12px rgba(225, 29, 104, .15);
+    }
+    .caja strong { display: block; font-size: 2.2rem; color: var(--rosa); }
+
+    /* ===== LÍNEA DE TIEMPO ===== */
+    .momento {
+      background: #fff; border-left: 5px solid var(--rosa);
+      border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .momento small { color: var(--rosa); font-weight: bold; }
+    .momento h3 { margin: .2rem 0; }
+
+    /* ===== GALERÍA ===== */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .galeria img {
+      width: 100%; height: 260px; object-fit: cover;
+      border-radius: 12px; cursor: pointer;
+      transition: transform .25s;
+    }
+    .galeria img:hover { transform: scale(1.04); }
+
+    /* Foto ampliada */
+    #visor {
+      position: fixed; inset: 0; background: rgba(0,0,0,.88);
+      display: none; align-items: center; justify-content: center;
+      z-index: 10; cursor: pointer;
+    }
+    #visor img { max-width: 92%; max-height: 92%; border-radius: 10px; }
+
+    /* ===== MENSAJE FINAL ===== */
+    .carta {
+      background: #fff; border-radius: 16px; padding: 2rem;
+      box-shadow: 0 4px 16px rgba(225, 29, 104, .15);
+      font-size: 1.1rem;
+    }
+    footer { text-align: center; padding: 2rem; color: var(--rosa); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== PANTALLA DE LOGIN ===== -->
+  <div id="login">
+    <form id="form-login">
+      <h2>💌 Solo para vos</h2>
+      <input type="text" id="usuario" placeholder="Usuario" autocomplete="username" required>
+      <input type="password" id="clave" placeholder="Contraseña" autocomplete="current-password" required>
+      <p id="error"></p>
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+
+  <!-- ===== CONTENIDO (oculto hasta iniciar sesión) ===== -->
+  <div id="contenido" style="display:none">
+
+    <!-- PORTADA -->
+    <div class="portada">
+      <h1>Tu nombre 💞 Mi nombre</h1>
+      <p>Hice esta página para guardar algunos de los momentos más lindos que vivimos juntos.</p>
+    </div>
+
+    <!-- CONTADOR -->
+    <section>
+      <h2>Llevamos juntos</h2>
+      <div class="contador">
+        <div class="caja"><strong id="anios">0</strong>años</div>
+        <div class="caja"><strong id="meses">0</strong>meses</div>
+        <div class="caja"><strong id="dias">0</strong>días</div>
+        <div class="caja"><strong id="horas">0</strong>horas</div>
+        <div class="caja"><strong id="minutos">0</strong>minutos</div>
+      </div>
+    </section>
+
+    <!-- LÍNEA DE TIEMPO: copiá y editá cada bloque -->
+    <section>
+      <h2>Nuestros momentos</h2>
+      <div class="momento">
+        <small>Fecha del momento</small>
+        <h3>Cuando nos conocimos</h3>
+        <p>Contá acá cómo fue ese día y qué sentiste.</p>
+      </div>
+      <div class="momento">
+        <small>Fecha del momento</small>
+        <h3>Nuestra primera salida</h3>
+        <p>Algo que te haya hecho reír o que recuerdes con cariño.</p>
+      </div>
+      <div class="momento">
+        <small>Fecha del momento</small>
+        <h3>Ese viaje o día especial</h3>
+        <p>Escribí lo que quieras recordar de ese momento.</p>
+      </div>
+    </section>
+
+    <!-- GALERÍA: cambiá los nombres por los de tus fotos -->
+    <section>
+      <h2>Nuestras fotos</h2>
+      <div class="galeria">
+        <img src="fotos/foto1.jpg" alt="Nosotros 1">
+        <img src="fotos/foto2.jpg" alt="Nosotros 2">
+        <img src="fotos/foto3.jpg" alt="Nosotros 3">
+        <img src="fotos/foto4.jpg" alt="Nosotros 4">
+        <img src="fotos/foto5.jpg" alt="Nosotros 5">
+        <img src="fotos/foto6.jpg" alt="Nosotros 6">
+      </div>
+    </section>
+
+    <!-- MENSAJE FINAL -->
+    <section>
+      <h2>Lo que quiero decirte</h2>
+      <div class="carta">
+        <p>Mi amor,</p>
+        <p>Escribí acá tu mensaje con tus propias palabras. Lo que más te gusta de ella, lo que te hace sentir y lo que querés para los dos.</p>
+        <p>Te amo. 💖</p>
+      </div>
+    </section>
+
+    <footer>Hecho con amor ❤️</footer>
+
+    <!-- Visor para ampliar fotos -->
+    <div id="visor"><img alt="Foto ampliada"></div>
+  </div>
+
+  <script>
+    // ===== LOGIN =====
+    // Dejá esto vacío la primera vez. Después pegá acá el código que te da la consola (ver pasos abajo).
+    const HASH = '';
+
+    // Convierte un texto en un código SHA-256 (así la clave no queda escrita en el HTML)
+    async function sha256(texto) {
+      const datos = new TextEncoder().encode(texto);
+      const buf = await crypto.subtle.digest('SHA-256', datos);
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function mostrarPagina() {
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('contenido').style.display = 'block';
+      // Recuerda el acceso hasta que se cierre la pestaña
+      sessionStorage.setItem('ok', '1');
+    }
+
+    if (sessionStorage.getItem('ok') === '1') mostrarPagina();
+
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      // El usuario se pasa a minúsculas para que no importe cómo lo escriba
+      const u = document.getElementById('usuario').value.trim().toLowerCase();
+      const c = document.getElementById('clave').value;
+      if (await sha256(u + ':' + c) === HASH) {
+        mostrarPagina();
+      } else {
+        document.getElementById('error').textContent = 'Usuario o contraseña incorrectos 💔';
+      }
+    });
+
+    // ===== CONTADOR =====
+    // Cambiá la fecha de inicio (formato: AAAA-MM-DDTHH:MM:SS)
+    const inicio = new Date('2023-02-14T00:00:00');
+
+    function actualizarContador() {
+      const ahora = new Date();
+
+      // Años y meses calendario completos
+      let anios = ahora.getFullYear() - inicio.getFullYear();
+      let meses = ahora.getMonth() - inicio.getMonth();
+      if (ahora.getDate() < inicio.getDate()) meses--;
+      if (meses < 0) { anios--; meses += 12; }
+
+      // Días totales, y horas y minutos del día actual
+      const dias = Math.floor((ahora - inicio) / 86400000);
+
+      document.getElementById('anios').textContent = anios;
+      document.getElementById('meses').textContent = meses;
+      document.getElementById('dias').textContent = dias.toLocaleString('es');
+      document.getElementById('horas').textContent = ahora.getHours();
+      document.getElementById('minutos').textContent = ahora.getMinutes();
+    }
+    actualizarContador();
+    setInterval(actualizarContador, 60000); // se actualiza cada minuto
+
+    // ===== VISOR DE FOTOS =====
+    const visor = document.getElementById('visor');
+    const visorImg = visor.querySelector('img');
+
+    document.querySelectorAll('.galeria img').forEach(img => {
+      img.addEventListener('click', () => {
+        visorImg.src = img.src;
+        visor.style.display = 'flex';
+      });
+    });
+    // Al hacer clic en cualquier parte se cierra
+    visor.addEventListener('click', () => visor.style.display = 'none');
+  </script>
+</body>
+</html>
